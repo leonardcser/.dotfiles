@@ -2,11 +2,11 @@
 "<C-enter>" = "park"
 "<space><space>" = "toggle-read"
 
-[actions."<space>gd"]
+[actions."<space>gs"]
 cmd = "smelt diff"
 description = "review git changes"
 
-[actions."<space>gD"]
+[actions."<space>gS"]
 cmd = "smelt diff"
 checkout = "main"
 description = "review git changes in main"
