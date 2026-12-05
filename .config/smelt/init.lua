@@ -18,6 +18,18 @@ smelt.provider.register("box", {
 	api_key_env = "BOX_API_KEY",
 	models = {
 		{
+			name = "Qwen4-35B-A3B-Uncensored-FP8",
+			context_window = 262144,
+			supports_reasoning = true,
+			supported_reasoning_efforts = { "off", "low", "high", "xhigh" },
+			default_reasoning_effort = "high",
+			temperature = 1.0,
+			top_p = 0.95,
+			top_k = 20,
+			min_p = 0.0,
+			repeat_penalty = 1.0,
+		},
+		{
 			name = "Qwen/Qwen3.8-27B-FP8",
 			temperature = 0.6,
 			top_p = 0.95,
