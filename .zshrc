@@ -213,24 +213,19 @@ if [[ $OS_TYPE == "macos" ]]; then
   pdwatch() { /Users/leo/dev/go/pdwatch/pdwatch $@; }
 fi
 
-# --- On-demand macOS Keychain credentials ---
+# --- macOS Keychain credentials ---
+# Export keychain entries owned by $USER with an uppercase env-var name.
 if [[ $OS_TYPE == macos ]]; then
-  with-secret() {
-    emulate -L zsh
-    unsetopt xtrace
-    if (( $# < 2 )) || [[ $1 != [A-Z_]* || $1 == *[^A-Z0-9_]* ]]; then
-      print -u2 'usage: with-secret KEY executable [args...]'
-      return 2
-    fi
-    local key=$1 value
-    shift
-    value=${(P)key}
-    if [[ -z $value ]]; then
-      value=$(command security find-generic-password -a "$USER" -s "$key" -w) || return 1
-    fi
-    local -x "$key=$value"
-    command "$@"
-  }
+  _secrets=$(security dump-keychain 2>/dev/null | awk '
+    /"acct"<blob>="'"$USER"'"/ { acct = 1; next }
+    acct && /"svce"<blob>="/ { sub(/.*"svce"<blob>="/, ""); sub(/"$/, ""); print; acct = 0 }')
+  for _secret in "${(@f)_secrets}"; do
+    [[ $_secret == [A-Z_]* && $_secret != *[!A-Z0-9_]* ]] || continue
+    [[ -n ${(P)_secret} ]] && continue
+    _value=$(security find-generic-password -a "$USER" -s "$_secret" -w) || continue
+    typeset -gx "$_secret=$_value"
+  done
+  unset _secrets _secret _value
 fi
 
 # Machine-local settings

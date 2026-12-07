@@ -21,11 +21,11 @@
 
 ## Secrets
 
-On macOS, store a key once, then use `with-secret` to give it to one command:
+On macOS, keychain entries with an uppercase name (letters, digits,
+underscores) are exported to the environment on every new shell:
 
 ```zsh
 security add-generic-password -U -a "$USER" -s BOX_API_KEY -w
-with-secret BOX_API_KEY smelt
 ```
 
 ## Maintenance
