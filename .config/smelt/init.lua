@@ -179,6 +179,7 @@ smelt.settings.autoupgrade_channel = "unstable"
 smelt.settings.file_icons = true
 
 -- Statusline: save the theme's accent pill for managed worktrees.
+if smelt.frontend.is_interactive() then
 local session_pill_bg = 245
 local slug = smelt.statusline:builtin("slug")
 smelt.statusline:add("slug", {
@@ -193,6 +194,7 @@ smelt.statusline:add("slug", {
 		return item
 	end,
 })
+end
 
 -- File finder keymaps
 smelt.keymap.set("n", "<leader>ff", function()
