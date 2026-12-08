@@ -1,0 +1,29 @@
+-- General keymaps. Git keymaps live in git.lua.
+
+local function map(chord, desc, fn)
+	smelt.keymap.set("n", chord, fn, { desc = desc })
+end
+
+local function command(name)
+	return function()
+		smelt.cmd.run(name)
+	end
+end
+
+map("<leader>r", "resume session", command("resume"))
+map("<leader>nh", "clear search highlights", function()
+	smelt.search.clear()
+end)
+
+map("<leader>ff", "find all files", command("files"))
+map("<leader>fg", "find git files", command("files --git"))
+map("<leader>fs", "search all file contents", command("search"))
+
+-- Swap smelt for Neovim's file tree at the session cwd. smelt suspends until
+-- Neovim exits, then repaints.
+map("<leader>ef", "open file tree in nvim", function()
+	local ok, err = smelt.terminal.run({ "nvim", "." }, { cwd = smelt.os.cwd() })
+	if not ok then
+		smelt.notify.error("nvim failed: " .. tostring(err))
+	end
+end)
