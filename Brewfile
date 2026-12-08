@@ -1,29 +1,27 @@
-tap "achannarasappa/tap"
-tap "bjarneo/cliamp"
-tap "bufbuild/buf"
-tap "danvergara/tools"
+tap "achannarasappa/tap", "https://github.com/achannarasappa/tap.git"
+tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
+tap "brewsci/bio"
 tap "homebrew/bundle"
-tap "libsql/sqld"
+tap "libsql/sqld", trusted: true
 tap "nikitabobko/tap"
 tap "nomandhoni-cs/blinkeye"
-tap "oven-sh/bun"
-tap "sentrux/tap"
-tap "sst/tap"
-tap "tursodatabase/tap"
+tap "tursodatabase/tap", trusted: true
 # Converts abc music notation files to MIDI files
 brew "abcmidi"
 # Search tool like grep, but optimized for programmers
 brew "ack"
 # Run your GitHub Actions locally
 brew "act"
-# Library for command-line editing
-brew "readline"
+# Simple, modern, secure file encryption
+brew "age"
 # General-purpose data compression with high compression ratio
 brew "xz"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Automate deployment, configuration, and upgrading
 brew "ansible"
+# Command-line tool for downloading APK files from various sources
+brew "apkeep"
 # Arduino command-line interface
 brew "arduino-cli"
 # Text processor and publishing toolchain for AsciiDoc
@@ -43,9 +41,13 @@ brew "azure-cli"
 # Command-line tool for interacting with the balenaCloud and balena API
 brew "balena-cli"
 # Control and limit battery charging on Apple Silicon MacBooks
-brew "batt", restart_service: :changed
+brew "batt"
 # Generate compilation database for clang tooling
 brew "bear"
+# New way of working with Protocol Buffers
+brew "buf"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
 # Next-generation test runner for Rust
 brew "cargo-nextest"
 # CD/DVD/Blu-ray premastering and recording software
@@ -60,8 +62,12 @@ brew "cocoapods"
 brew "coder"
 # Filename encoding conversion tool
 brew "convmv"
+# Database client every command-line junkie deserves
+brew "dblab"
 # Secure runtime for JavaScript and TypeScript
 brew "deno"
+# Passphrases to remember
+brew "diceware"
 # Load/unload environment variables based on $PWD
 brew "direnv"
 # View disk space usage and delete unwanted data, fast
@@ -78,10 +84,12 @@ brew "espeak-ng"
 brew "esptool"
 # Perl lib for reading and writing EXIF metadata
 brew "exiftool"
+# Quality control tool for high throughput sequence data
+brew "fastqc"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
-# Low-level access to audio, keyboard, mouse, joystick, and graphics
-brew "sdl2"
+# SDL2 compatibility layer that uses SDL3 behind the scenes
+brew "sdl2-compat"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # C routines to compute the Discrete Fourier Transform
@@ -90,22 +98,32 @@ brew "fftw"
 brew "firebase-cli"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Geospatial Data Abstraction Library
+brew "gdal"
 # Interact with Google Gemini AI models from the command-line
 brew "gemini-cli"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Automatic git commit --fixup
+brew "git-absorb"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # Quickly rewrite git repository history
 brew "git-filter-repo"
+# Git extension for versioning large files
+brew "git-lfs"
 # Audit git repos for secrets
 brew "gitleaks"
-# GNU Privacy Guard (OpenPGP)
-brew "gnupg"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
+# Slightly more awesome Standard Unix Password Manager for Teams
+brew "gopass"
 # Library to render SVG files using Cairo
 brew "librsvg"
 # Graph visualization software from AT&T and Bell Labs
@@ -114,10 +132,16 @@ brew "graphviz"
 brew "grep"
 # Kubernetes package manager
 brew "helm"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
 # Improved top (interactive process viewer)
 brew "htop"
 # Command-line benchmarking tool
 brew "hyperfine"
+# Update of iperf: measures TCP, UDP, and SCTP bandwidth
+brew "iperf3"
+# Dex to Java decompiler
+brew "jadx"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Handy way to save and run project-specific commands
@@ -152,14 +176,26 @@ brew "mise"
 brew "mkcert"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
+# Spice circuit simulator
+brew "ngspice"
 # Port scanning utility for large networks
 brew "nmap"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# AI coding agent, built for the terminal
+brew "opencode"
+# Open client for Cisco AnyConnect VPN
+brew "openconnect"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@1.1"
+# Drop-in replacement for Terraform. Infrastructure as Code Tool
+brew "opentofu"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Minimal dumb-terminal emulation program
 brew "picocom"
+# Pinentry for GPG on Mac
+brew "pinentry-mac"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Draw UML diagrams
@@ -168,8 +204,6 @@ brew "plantuml"
 brew "pnpm"
 # Tool for managing OCI containers and pods
 brew "podman"
-# PDF rendering library (based on the xpdf-3.0 code base)
-brew "poppler"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # QR Code generation
@@ -177,11 +211,19 @@ brew "qrencode"
 # Cross-platform application and UI framework
 brew "qt"
 # Software environment for statistical computing
-brew "r"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
+brew "r", link: false
+# Reverse engineering framework
+brew "radare2"
+# Fast, efficient and secure backup program
+brew "restic"
 # Rust toolchain installer
 brew "rustup"
+# Tools for manipulating next-generation sequencing data
+brew "samtools"
+# SOcket CAT: netcat on steroids
+brew "socat"
+# Editor of encrypted files
+brew "sops"
 # SOund eXchange: universal sound sample translator
 brew "sox"
 # Command-line tool for Stripe
@@ -222,30 +264,21 @@ brew "watchman"
 brew "wget"
 # Library to create, extract, and modify Windows Imaging files
 brew "wimlib"
+# Tools for the WireGuard secure network tunnel
+brew "wireguard-tools"
 # HTTP benchmarking tool
 brew "wrk"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
+# Suite of barcodes-reading tools
+brew "zbar"
 # Programming language designed for robustness, optimality, and clarity
 brew "zig"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
-# A retro terminal music player inspired by Winamp 2.x
-brew "bjarneo/cliamp/cliamp"
-# The best way of working with Protocol Buffers.
-brew "bufbuild/buf/buf"
-# Interactive client for PostgreSQL and MySQL
-brew "danvergara/tools/dblab"
-# Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
-brew "oven-sh/bun/bun"
-# Live codebase visualization and structural quality gate
-brew "sentrux/tap/sentrux"
-# The AI coding agent built for the terminal.
-brew "sst/tap/opencode"
-brew "tursodatabase/tap/turso"
-# AeroSpace is an i3-like tiling window manager for macOS
+brew "tursodatabase/tap/turso", trusted: true
 cask "nikitabobko/tap/aerospace"
 # Application launcher and productivity software
 cask "alfred"
@@ -259,6 +292,8 @@ cask "android-studio"
 cask "anki"
 # Application uninstaller
 cask "appcleaner"
+# 3D model slicing software for 3D printers, maintained by Bambu Lab
+cask "bambu-studio"
 # Monitors common persistence locations
 cask "blockblock"
 # OpenAI's official ChatGPT desktop app
@@ -269,8 +304,8 @@ cask "chromium"
 cask "claude"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# Write, edit, and chat about your code with AI
-cask "cursor"
+# OpenAI's Codex desktop app for managing coding agents
+cask "codex-app"
 # Browser for SQLite databases
 cask "db-browser-for-sqlite"
 # Voice and text chat software
@@ -279,10 +314,15 @@ cask "discord"
 cask "docker-desktop"
 # Collaborative team software
 cask "figma"
+# Sans serif designed for interface text on screens
 cask "font-inter"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Extended Computer Modern family for text and mathematics
 cask "font-new-computer-modern"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # 3D parametric modeller
 cask "freecad"
@@ -290,28 +330,36 @@ cask "freecad"
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Write, edit, and chat about your code with AI
+cask "grok-build-app"
 # Chromium-based web browser
 cask "helium-browser"
 # Java IDE by JetBrains
 cask "intellij-idea"
+# Electronics design automation suite
+cask "kicad"
 # Use Vim in input fields and non input fields
 cask "kindavim"
 # Tool to show what is persistently installed on the computer
 cask "knockknock"
 # Free cross-platform office suite, fresh version
 cask "libreoffice"
-# Discover, download, and run local LLMs
-cask "lm-studio"
 # Scanner app for math and science
 cask "mathpix-snipping-tool"
 # Spreadsheet software
 cask "microsoft-excel"
 # Meet, chat, call, and collaborate in just one place
 cask "microsoft-teams"
+# Minimal installer for conda
+cask "miniconda"
 # Intercept, modify, replay, save HTTP/S traffic
 cask "mitmproxy"
+# GameStream client
+cask "moonlight"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# G-code generator for 3D printers
+cask "orcaslicer"
 # Control your smart light system
 cask "philips-hue-sync"
 # VPN client focusing on security
@@ -326,8 +374,6 @@ cask "sf-symbols"
 cask "skim"
 # Team communication and collaboration software
 cask "slack"
-# Mesh VPN based on WireGuard
-cask "tailscale-app"
 # Open-source BitTorrent client
 cask "transmission"
 # 3D printer and slicing GUI
@@ -336,10 +382,16 @@ cask "ultimaker-cura"
 cask "vlc"
 # Binary releases of VS Code without MS branding/telemetry/licensing
 cask "vscodium"
+# GPU-accelerated cross-platform terminal emulator and multiplexer
+cask "wezterm"
 # Multiplayer code editor
 cask "zed"
+# Collect, organise, cite, and share research sources
+cask "zotero"
 vscode "aaron-bond.better-comments"
 vscode "bierner.markdown-preview-github-styles"
+vscode "eamodio.gitlens"
+vscode "iterative.dvc"
 vscode "jeanp413.open-remote-ssh"
 vscode "jock.svg"
 vscode "ms-python.debugpy"
@@ -349,9 +401,13 @@ vscode "ms-toolsai.jupyter-keymap"
 vscode "ms-toolsai.jupyter-renderers"
 vscode "ms-toolsai.vscode-jupyter-cell-tags"
 vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "quarto.quarto"
+vscode "reditorsupport.r"
+vscode "reditorsupport.r-syntax"
 vscode "repreng.csv"
 vscode "ritwickdey.liveserver"
 vscode "supermaven.supermaven"
+vscode "svelte.svelte-vscode"
 vscode "tomoki1207.pdf"
 vscode "twxs.cmake"
 vscode "vscodevim.vim"
@@ -373,20 +429,34 @@ go "github.com/sqlc-dev/sqlc/cmd/sqlc"
 go "honnef.co/go/tools/cmd/staticcheck"
 go "task"
 go "github.com/a-h/templ/cmd/templ"
+go "github.com/ubiquiti-community/terraform-provider-unifi"
 go "github.com/wailsapp/wails/v2/cmd/wails"
+go "github.com/caddyserver/xcaddy/cmd/xcaddy"
 cargo "agent"
-cargo "caesiumclt"
+cargo "agent-mux"
+cargo "caesiumclt", source: "https://github.com/Lymphatus/caesium-clt"
 cargo "cargo-bloat"
+cargo "cargo-edit"
+cargo "cargo-fuzz"
+cargo "cargo-insta"
+cargo "cargo-llvm-cov"
+cargo "cargo-shear"
 cargo "create-tauri-app"
+cargo "esp-generate"
+cargo "espflash"
+cargo "espup"
 cargo "inferno"
 cargo "lumen"
 cargo "samply"
 cargo "smelt-agent"
 cargo "svgwatch"
+cargo "tcloc"
 cargo "ttyper"
 cargo "tuicr"
+cargo "wp"
 uv "asitop"
 uv "bpytop"
+uv "esphome"
 uv "harbor"
 uv "huggingface-hub[cli]"
 uv "jupyterlab"
@@ -394,4 +464,9 @@ uv "kimi-cli"
 uv "marker-pdf[full]"
 uv "markitdown[pdf]"
 uv "pix2tex"
+uv "xyz"
 uv "zensical"
+npm "canvas"
+npm "vega-cli"
+npm "vega-lite"
+npm "vega"
