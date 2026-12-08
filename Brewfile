@@ -1,10 +1,6 @@
-tap "achannarasappa/tap", "https://github.com/achannarasappa/tap.git"
-tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
-tap "brewsci/bio"
 tap "homebrew/bundle"
 tap "libsql/sqld", trusted: true
-tap "nikitabobko/tap"
-tap "nomandhoni-cs/blinkeye"
+tap "nikitabobko/tap", trusted: true
 tap "tursodatabase/tap", trusted: true
 # Converts abc music notation files to MIDI files
 brew "abcmidi"
@@ -279,6 +275,7 @@ brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
 brew "tursodatabase/tap/turso", trusted: true
+# AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
 # Application launcher and productivity software
 cask "alfred"
