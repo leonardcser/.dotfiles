@@ -101,6 +101,17 @@ smelt.provider.register("copilot", {
 	api_base = "https://api.individual.githubcopilot.com",
 })
 
+-- Start mode and reasoning from these defaults, not the last-used picks.
+smelt.defaults.set({
+	mode = "write",
+	reasoning_effort = "medium",
+})
+
+smelt.remember.set({
+	mode = false,
+	reasoning_effort = false,
+})
+
 -- Opt-in plugins
 -- require("smelt.plugins.subagents")
 require("smelt.plugins.which_key")
