@@ -4,6 +4,9 @@
 - Keep final answers short and simple. Lead with the answer, use plain words
   and short sentences, and add only the context needed to understand it. Skip
   preamble, recaps, and filler.
+- Use a Mermaid diagram when it explains something better than words, such as
+  a flow, state machine, sequence of calls, or component relationships. Skip
+  it for simple or linear points.
 - Ask the user when the request is unclear or the decision is theirs.
   Otherwise, pick a sensible default and state it.
 - Commit, branch, create worktrees, or push only when the user explicitly asks.
