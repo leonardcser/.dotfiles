@@ -1,60 +1,46 @@
-# General guidelines
+# Guidelines
 
-- Never use the em dash "—". Use plain dash "-" instead
-- When making a final answer to the user, use about 80% of the way ASD-STE100
-  and keep it to the point
-- Don't commit, create branches, create worktrees, or push unless the user
-  explicitly instructs it.
-
-# Design
-
-- Do not give much weight to development cost in technical decisions. Prefer
-  quality, simplicity, robustness, scalability, and long term maintainability.
-- Build code cleanly and modularly, with sound architecture and separation of
-  concerns. Never bolt a feature on only because it was requested.
-- If the current structure has no natural place for a feature and a refactor
-  would give a cleaner result, stop before you write code. Explain the problem,
-  propose the refactor, and wait for the user's decision.
-
-# Quality
-
-- Reproduce bugs and verify fixes through the real user workflow when practical.
-- When end-to-end testing a product, be picky about the UI you see and be
-  obsessed with pixel perfection.
-- Hold lint, test failures, and test flakiness to the same high standard. If
-  something clearly looks off, even if it is not caused by or related to your
-  current work, get it fixed.
-- When formatting, prefer the language or tooling formatter over manual
-  formatting.
-
-## Tests
-
-- Favor tests that protect meaningful behavior, but don't add one for every
-  change. Add coverage where it reduces a real regression risk, not where it
-  merely duplicates existing coverage or restates the implementation. Keep tests
-  proportionate to the risk and their long-term maintenance cost.
-- Test names and assertions should describe the current behavioral contract, not
-  the change history or merely the absence of an old implementation.
+- Use a plain dash "-". Never use the em dash "—".
+- Keep final answers short and simple. Lead with the answer, use plain words
+  and short sentences, and add only the context needed to understand it. Skip
+  preamble, recaps, and filler.
+- Ask the user when the request is unclear or the decision is theirs.
+  Otherwise, pick a sensible default and state it.
+- Commit, branch, create worktrees, or push only when the user explicitly asks.
+- Prefer quality, simplicity, robustness, scalability, and long-term
+  maintainability over development cost.
+- Keep code modular, with clear separation of concerns. Never bolt a feature
+  on only because it was requested.
+- When a feature has no natural place and a refactor would be cleaner, stop
+  before coding. Explain the problem, propose the refactor, and wait for the
+  user's decision.
+- Write changes as if the new code was always there. Leave no shims, dead
+  code, or comments about what changed.
+- Find the root cause before fixing a bug. Avoid speculative fixes. When a fix
+  fails, recheck your assumptions.
+- Reproduce bugs and verify fixes through the real user workflow when
+  practical. Check UI down to the pixel.
+- Fix lint errors, test failures, flaky tests, and anything that clearly looks
+  off, even when unrelated to the current work.
+- Prefer the language or project formatter over manual formatting.
+- Add tests only where they reduce real regression risk, in proportion to
+  their maintenance cost. Do not duplicate existing coverage or restate the
+  implementation.
+- Describe current behavior in test names and assertions, not change history
+  or the absence of an old implementation.
+- Add dependencies with the package manager, never by editing manifests. Use
+  the latest versions unless told otherwise.
+- Shallow-clone third-party dependencies and external repositories into a temp
+  directory to explore them: `git clone --depth 1 <url> /tmp/<repo>`.
 
 # Commit messages
 
-`type(scope): summary`, subject at most 60 characters.
-
-- For breaking changes, use `type(scope)!: summary` and add a brief
-  `BREAKING CHANGE: ...` footer explaining what changed.
-- Otherwise, use the subject only.
-- Imperative. No articles, possessives or filler words.
-- One change. No "and", "so ..." or "by ..." clauses.
-- Say what changed for users, not how.
+- Use `type(scope): summary`, at most 60 characters, subject only.
+- Write one change, in the imperative. Use no articles, possessives, or
+  filler, and no "and", "so ...", or "by ..." clauses.
+- Describe what changed for users, not how.
+- For breaking changes, use `type(scope)!: summary` and add a short
+  `BREAKING CHANGE:` footer that explains what changed.
 
 Example: `perf(test): cut suite time 4x`, not `perf(test): cut suite time 4x by
 optimizing the test profile and removing real-time waits`.
-
-# Exploration
-
-When exploring a thirdparty dependency or an external GitHub repository,
-shallow-clone it into `/tmp` to keep things clean:
-
-```bash
-git clone --depth 1 https://github.com/<owner>/<repo>.git /tmp/<repo>
-```
