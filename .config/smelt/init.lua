@@ -198,11 +198,11 @@ end
 
 -- File finder keymaps
 smelt.keymap.set("n", "<leader>ff", function()
-	smelt.cmd.run("files all")
+	smelt.cmd.run("files")
 end, { desc = "find all files" })
 smelt.keymap.set("n", "<leader>fg", function()
-	smelt.cmd.run("files git")
+	smelt.cmd.run("files --git")
 end, { desc = "find git files" })
 smelt.keymap.set("n", "<leader>fs", function()
-	smelt.cmd.run("search all")
+	smelt.cmd.run("search")
 end, { desc = "search all file contents" })
