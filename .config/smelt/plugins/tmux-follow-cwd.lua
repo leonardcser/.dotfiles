@@ -9,17 +9,20 @@ if not smelt.frontend.is_interactive() or not tmux_socket or tmux_socket == "" o
 	return
 end
 
-smelt.signal.subscribe("cwd_root", function(root, previous)
+smelt.signal.on("cwd_root", function(root, previous)
 	-- Only follow changes made during the session, not the initial root.
 	if not previous or previous == "" then
 		return
 	end
 	smelt.spawn(function()
-		local moved, err = smelt.process.capture("agent-mux", { "move", pane, root }, {
+		local result, err = smelt.process.run("agent-mux", { "move", pane, root }, {
 			env = { TMUX = tmux_socket },
-			timeout_secs = 10,
+			timeout_ms = 10000,
 		})
-		if not moved then
+		if result and result.exit_code ~= 0 then
+			err = result.stderr ~= "" and result.stderr or ("exit " .. result.exit_code)
+		end
+		if err then
 			smelt.log.warn("tmux_follow_cwd_failed", { error = err })
 		end
 	end)

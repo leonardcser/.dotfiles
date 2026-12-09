@@ -12,7 +12,7 @@ end
 
 map("<leader>r", "resume session", command("resume"))
 map("<leader>nh", "clear search highlights", function()
-	smelt.search.clear()
+	smelt.vim.clear_search()
 end)
 
 map("<leader>ff", "find all files", command("files"))

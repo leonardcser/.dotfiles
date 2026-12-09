@@ -9,9 +9,18 @@
 -- Git must never wait on a terminal prompt it does not own.
 local GIT_ENV = { GIT_TERMINAL_PROMPT = "0" }
 
+-- Run `cmd args` and return its trimmed stdout, or nil when it fails.
+local function output(cmd, args, opts)
+	local result = smelt.process.run(cmd, args, opts)
+	if not result or result.exit_code ~= 0 then
+		return nil
+	end
+	return (result.stdout:gsub("%s+$", ""))
+end
+
 -- Run `git <args>` and return its trimmed stdout, or nil when it fails.
 local function capture(cwd, args)
-	return smelt.process.capture("git", args, { cwd = cwd, env = GIT_ENV, timeout_secs = 5 })
+	return output("git", args, { cwd = cwd, env = GIT_ENV, timeout_ms = 5000 })
 end
 
 local function map(chord, desc, fn)
@@ -30,7 +39,7 @@ local function background(label, args)
 			local result, err = smelt.process.run("git", args, {
 				cwd = smelt.os.cwd(),
 				env = GIT_ENV,
-				timeout_secs = 120,
+				timeout_ms = 120000,
 			})
 			if not result then
 				smelt.notify.error(label .. " failed: " .. tostring(err))
@@ -85,7 +94,7 @@ end
 -- Resolve the repository at the session cwd as `{ cwd, branch, remote, url }`.
 local function resolve()
 	local cwd = smelt.os.cwd()
-	if not cwd or not capture(cwd, { "rev-parse", "--git-dir" }) then
+	if not capture(cwd, { "rev-parse", "--git-dir" }) then
 		return nil, "not in a Git repository"
 	end
 	local branch = capture(cwd, { "branch", "--show-current" })
@@ -118,9 +127,9 @@ local function branch_url(repo)
 	local merge = capture(repo.cwd, { "config", "branch." .. branch .. ".merge" })
 	local upstream = merge and merge:gsub("^refs/heads/", "") or branch
 	if repo.url:match("^https://github%.com/") then
-		local pr = smelt.process.capture("gh", { "pr", "view", "--json", "url", "-q", ".url" }, {
+		local pr = output("gh", { "pr", "view", "--json", "url", "-q", ".url" }, {
 			cwd = repo.cwd,
-			timeout_secs = 10,
+			timeout_ms = 10000,
 		})
 		if pr and pr ~= "" then
 			return pr
@@ -193,7 +202,7 @@ end))
 
 map("<leader>go", "open git remote in browser", with_repo(function(repo)
 	local url = branch_url(repo)
-	local opened = smelt.os.open_url_if_available(url)
+	local opened = smelt.os.open_url(url)
 	if opened.opened then
 		smelt.notify.info("opened " .. url)
 	else

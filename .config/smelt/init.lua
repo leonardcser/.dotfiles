@@ -7,14 +7,14 @@ smelt.settings.file_icons = true
 smelt.settings.autoupgrade_channel = "unstable"
 
 -- Start mode and reasoning from these defaults, not the last-used picks.
-smelt.defaults.set({
+smelt.settings.defaults = {
 	mode = "write",
 	reasoning_effort = "medium",
-})
-smelt.remember.set({
+}
+smelt.settings.remember = {
 	mode = false,
 	reasoning_effort = false,
-})
+}
 
 -- Set before plugins/ registers <leader> keymaps.
 smelt.keymap.set_leader("<space>")

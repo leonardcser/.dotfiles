@@ -21,8 +21,8 @@ local function claude_code_bash_in_write(call)
 	if call.tool ~= "bash" or call.mode.name ~= "write" then
 		return false
 	end
-	local ok, model = pcall(smelt.model.current)
-	return ok and model ~= nil and model:find("^claude%-code/") ~= nil
+	local model = smelt.signal.get("model")
+	return model ~= nil and model:find("^claude%-code/") ~= nil
 end
 
 local check = smelt.permissions.check
