@@ -1,0 +1,18 @@
+[transcription]
+remote_enabled = true
+remote_url = "https://llm.home.devleo.ch/v1/audio/transcriptions"
+remote_model = "transcription"
+remote_timeout = 5
+api_key_env = "BOX_API_KEY"
+model = "small.en"
+language = "en"
+vocabulary = [
+  "TextTap",
+  "WhisperKit",
+  "smelt",
+  "Claude Code",
+  "Apertus",
+  "Codex",
+  "Qwen",
+  "Immich",
+]

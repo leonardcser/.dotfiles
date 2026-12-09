@@ -22,6 +22,7 @@
 .config/uv/uv.toml|symlink|
 .config/smelt|symlink|
 .config/agent-mux|symlink|
+.config/texttap/config.toml|symlink|
 .claude/settings.json|symlink|
 .claude/commands|symlink|
 .claude/CLAUDE.md|symlink|
