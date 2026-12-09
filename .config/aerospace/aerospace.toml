@@ -162,7 +162,6 @@ run = ['move-node-to-workspace 2']
 
 [[on-window-detected]]
 if.app-id = 'net.imput.helium'
-if.during-aerospace-startup = true
 check-further-callbacks = true
 run = ['move-node-to-workspace 3']
 
