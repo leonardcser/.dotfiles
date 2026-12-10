@@ -14,6 +14,7 @@ smelt.provider.register("box", {
 		{
 			name = "Qwen4-35B-A3B-Uncensored-FP8",
 			context_window = 262144,
+			input_modalities = { "text", "image" },
 			supports_reasoning = true,
 			supported_reasoning_efforts = { "off", "low", "high", "xhigh" },
 			default_reasoning_effort = "high",

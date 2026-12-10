@@ -38,3 +38,5 @@ CLAUDE.local.md
 .env
 
 **/.claude/.cc-writes/
+
+**/.claude/settings.local.json
