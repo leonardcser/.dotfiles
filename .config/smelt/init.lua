@@ -1,5 +1,5 @@
 -- Core settings. Providers, permissions, keymaps, git and the statusline live
--- in plugins/, which smelt runs after this file.
+-- in lua/, required at the end of this file.
 
 smelt.settings.vim = true
 smelt.settings.show_prediction = false
@@ -16,7 +16,7 @@ smelt.settings.remember = {
 	reasoning_effort = false,
 }
 
--- Set before plugins/ registers <leader> keymaps.
+-- Set before lua/ modules register <leader> keymaps.
 smelt.keymap.set_leader("<space>")
 
 -- Opt-in plugins
@@ -35,3 +35,12 @@ require("smelt.plugins.lsp").setup({
 		},
 	},
 })
+
+-- Personal config in lua/
+require("git")
+require("keymaps")
+require("permissions")
+require("providers")
+require("statusline")
+require("tmux-follow-cwd")
+require("vim")
