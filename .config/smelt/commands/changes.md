@@ -17,53 +17,21 @@ bash:
 ## Context
 
 ```!
-python3 - <<'EOF'
-import json, pathlib, shutil, subprocess
-
-def git(*args):
-    r = subprocess.run(["git", *args], capture_output=True, text=True)
-    return r.stdout.rstrip() if r.returncode == 0 else ""
-
-trunk = next((b for b in ("main", "master", "origin/HEAD") if git("rev-parse", "--verify", "-q", b)), "HEAD")
-base = git("merge-base", trunk, "HEAD") or "HEAD"
-changed = sorted(set(git("diff", "--name-only", base).splitlines()
-                     + git("ls-files", "--others", "--exclude-standard").splitlines()))
-
-print(f"Base: {base[:12]} (merge-base of {trunk} and HEAD); compared with the working tree.")
-print(f"Branch: {git('branch', '--show-current') or 'detached'}")
-print("\nCommits since base:")
-print(git("log", "--oneline", f"{base}..HEAD") or "(none)")
-print("\nDiff stat (tracked):")
-print(git("diff", "--stat=120", base) or "(none)")
-untracked = git("ls-files", "--others", "--exclude-standard")
-if untracked:
-    print("\nUntracked files:\n" + untracked)
-
-print("\nProjections that cover changed files:")
-if not shutil.which("projections"):
-    print("(projections CLI not on PATH)")
-else:
-    r = subprocess.run(["projections", "explore", "--list", "--json"], capture_output=True, text=True)
-    try:
-        candidates = json.loads(r.stdout)["candidates"]
-    except Exception:
-        candidates = []
-        print("(projections explore failed: " + r.stderr.strip()[:300] + ")")
-    found = False
-    for c in candidates:
-        globs = c.get("definition", {}).get("relevance") or []
-        project = (c.get("basis") or {}).get("project")
-        hits = [f for f in changed
-                if any(pathlib.PurePath(f).full_match(g) for g in globs)
-                and (not project or project == "." or f.startswith(project.rstrip("/") + "/"))]
-        if hits:
-            found = True
-            trust = " --trust" if c.get("requiresTrust") else ""
-            mins = round(c.get("timeoutMs", 0) / 60000, 1)
-            print(f"- {c['id']}{trust}: {c['title']}; {len(hits)} changed files; up to {mins} min")
-    if not found:
-        print("(none)")
-EOF
+base=$(git merge-base HEAD main 2>/dev/null || git merge-base HEAD master 2>/dev/null || git rev-parse HEAD)
+echo "Base: $base (compared with the working tree)"
+echo; echo "Commits since base:"; git log --oneline "$base..HEAD"
+echo; echo "Changed files:"; git diff --stat=120 "$base"
+git ls-files --others --exclude-standard | sed 's/^/ new: /'
+echo; echo "Projections (id, scope, files it watches):"
+if ! command -v projections >/dev/null; then
+  echo "(none: the projections CLI is not installed)"
+elif ! command -v jq >/dev/null; then
+  projections explore --list 2>&1
+else
+  list=$(projections explore --list --json 2>/dev/null | jq -r '.candidates[] |
+    "- \(.id)\(if .requiresTrust then " --trust" else "" end): \(.basis.project // .basis.file // "repo"); \(.definition.relevance | join(" "))"' 2>/dev/null)
+  echo "${list:-(none: projections explore found nothing or failed)}"
+fi
 ```
 
 ## Your task
@@ -73,15 +41,19 @@ different base or range after this prompt, use that instead.
 
 ### 1. Gather facts
 
-- Run every listed projection with `projections compare <base> -p <id>`
-  (add `--trust` where listed; it runs this repository's own extractors).
+- Pick the projections that cover a changed file: one whose watched files
+  match it, inside its scope. Run each with `projections compare <base> -p
+  <id>` (add `--trust` where listed; it runs this repository's own
+  extractors).
   Start them all at once, since some take minutes, and read the diff while
   they run. Wait for every one to finish before you answer; don't end your
   turn early. Use the plain text output, not `--json`. If more than five
   apply, run the five with the most changed files.
 - Read the diff (`git diff <base>`) for what the projections don't show:
   intent, behavior changes and the details of anything marked modified.
-- If no projection applies or the CLI is missing, work from the diff alone.
+- If no projection applies or the CLI is missing, skip the projections and
+  work from the diff alone: draw the diagrams from the code structure you
+  read, with the same colors. Don't install the CLI or suggest it.
 
 Projections are the source of truth for structure (what was added, removed
 or modified). Don't invent entities or edges they don't show; the diff fills
