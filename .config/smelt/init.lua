@@ -5,6 +5,8 @@ smelt.settings.vim = true
 smelt.settings.show_prediction = false
 smelt.settings.file_icons = true
 smelt.settings.autoupgrade_channel = "unstable"
+-- Summarize in the background before the threshold so turns rarely wait.
+smelt.settings.compact_ahead_tokens = 25000
 
 -- Start mode and reasoning from these defaults, not the last-used picks.
 smelt.settings.defaults = {
