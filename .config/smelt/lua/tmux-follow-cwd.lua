@@ -1,6 +1,6 @@
 -- When this agent's project root changes during the session, agent-mux moves
--- its tmux pane to the workspace of the new project, and the clients that
--- show the pane follow it. agent-mux decides where the pane belongs: the
+-- its tmux pane to the workspace of the new project, and the focused clients
+-- that show the pane follow it. agent-mux decides where the pane belongs: the
 -- session of the project's main checkout, restored when dormant, made when
 -- missing.
 local tmux_socket = smelt.os.getenv("TMUX")
