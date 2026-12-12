@@ -1,19 +1,5 @@
 ---
 description: watch CI, fix failures, push, repeat until green
-bash:
-  allow:
-    [
-      "gh run *",
-      "git add *",
-      "git status *",
-      "git log *",
-      "git diff *",
-      "git commit *",
-      "git pull *",
-      "git push *",
-      "git rev-parse *",
-      "git branch *",
-    ]
 ---
 
 ## Context

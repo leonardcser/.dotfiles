@@ -2,10 +2,6 @@
 description:
   audit the repository for malicious code, data exfiltration, or unwanted
   software
-tools:
-  allow: [read_file, glob, grep]
-bash:
-  allow: ["git log *", "git remote *"]
 ---
 
 ## Context

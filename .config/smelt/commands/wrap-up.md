@@ -1,26 +1,5 @@
 ---
 description: commit, rebase, land, and clean up a managed worktree
-bash:
-  allow:
-    [
-      "smelt session complete",
-      "git status *",
-      "git diff *",
-      "git log *",
-      "git branch *",
-      "git add *",
-      "git commit *",
-      "git rebase *",
-      "git checkout *",
-      "git switch *",
-      "git merge --ff-only *",
-      "git worktree remove *",
-      "git branch -d *",
-      "cargo fmt *",
-      "cargo test *",
-      "cargo nextest *",
-      "cargo clippy *",
-    ]
 ---
 
 ## Context
@@ -48,8 +27,8 @@ Finish this worktree and land it on `main`.
 6. Switch Smelt's cwd back to the base checkout before removing the worktree.
 7. Remove the managed worktree.
 8. Delete the finished local branch.
-9. After all steps succeed, run `smelt session complete` through the bash tool.
-   Report any failure.
+9. After all steps succeed, run `smelt session complete` with the bash tool's
+   default sandbox access. Do not request full access. Report any failure.
 10. Stop and answer with one sentence naming the source worktree/branch and the
    destination branch and checkout path, e.g. "Landed `clarify-background-waiting`
    into `main` in `/home/dev/dev/smelt`; removed the source worktree and branch."

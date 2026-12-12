@@ -1,15 +1,5 @@
 ---
 description: create a git commit
-bash:
-  allow:
-    [
-      "git add *",
-      "git status *",
-      "git log *",
-      "git commit *",
-      "git diff *",
-      "git branch *",
-    ]
 ---
 
 ## Context

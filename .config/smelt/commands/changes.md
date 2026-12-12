@@ -1,17 +1,6 @@
 ---
 description: summarize and visualize what changed on this branch
 agent_skill: true
-bash:
-  allow:
-    [
-      "git diff *",
-      "git log *",
-      "git status *",
-      "git merge-base *",
-      "git show *",
-      "projections compare *",
-      "projections explore *",
-    ]
 ---
 
 ## Context
