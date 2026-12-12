@@ -15,4 +15,6 @@ vocabulary = [
   "Codex",
   "Qwen",
   "Immich",
+  "TUI",
+  "Three.js",
 ]
