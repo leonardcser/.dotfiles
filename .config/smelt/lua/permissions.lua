@@ -1,6 +1,11 @@
 -- Permission policy. The workspace and temp dirs are "allow" by default.
 
-smelt.permissions.paths({ ["~/.cargo"] = "allow" })
+local readonly = smelt.permissions.paths()["~/.ssh/config"] == "read"
+smelt.permissions.paths({
+	["~/.cargo"] = "allow",
+	["~/.config/gh"] = readonly and "read" or "allow",
+	["~/.ssh/id_ed25519.pub"] = readonly and "read" or nil,
+})
 
 -- Tools that run without asking in every mode.
 local always_allow = {
