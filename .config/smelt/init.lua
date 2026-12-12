@@ -5,8 +5,13 @@ smelt.settings.vim = true
 smelt.settings.show_prediction = false
 smelt.settings.file_icons = true
 smelt.settings.autoupgrade_channel = "unstable"
--- Summarize in the background before the threshold so turns rarely wait.
-smelt.settings.compact_ahead_tokens = 25000
+-- Enable adaptive timing on builds that support it.
+for key in pairs(smelt.settings) do
+	if key == "speculative_compaction" then
+		smelt.settings.speculative_compaction = true
+		break
+	end
+end
 
 -- Start mode and reasoning from these defaults, not the last-used picks.
 smelt.settings.defaults = {
@@ -24,6 +29,7 @@ smelt.keymap.set_leader("<space>")
 -- Opt-in plugins
 require("smelt.plugins.which_key")
 require("smelt.plugins.goal")
+if smelt.ipc then require("smelt.plugins.peers") end
 require("smelt.plugins.show_ansi")
 require("smelt.plugins.plot")
 require("smelt.plugins.lsp").setup({
@@ -43,5 +49,6 @@ require("git")
 require("keymaps")
 require("permissions")
 require("providers")
+require("shell-transcript")
 require("statusline")
 require("tmux-follow-cwd")
