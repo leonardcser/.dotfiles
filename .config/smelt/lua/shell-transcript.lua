@@ -15,7 +15,8 @@ transcript.extend_renderer("execute", function(next, group, ctx)
 	if group.group_kind ~= "execute" or ctx.view_state == "expanded" then
 		return base
 	end
-	return smelt.layout.vbox({ base, smelt.layout.group_children({ part = "tool_header" }) })
+	local header = smelt.layout.cap(base, { rows = 1, keep = "head" })
+	return smelt.layout.vbox({ header, smelt.layout.group_children({ part = "tool_header" }) })
 end, { part = "group" })
 
 transcript.extend_renderer("execute", function(next, tool, ctx)
