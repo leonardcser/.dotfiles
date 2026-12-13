@@ -31,6 +31,7 @@ description = "search file contents in main"
 
 [hosts.dev]
 ssh = "dev@dev"
+transport = "rtty"
 
 # The directories the finder (`/`, `agent-mux find`) offers to open.
 [find]
