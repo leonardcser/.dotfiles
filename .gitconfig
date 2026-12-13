@@ -6,6 +6,9 @@
     path = ~/.dotfiles/.gitconfig.local
 [credential]
     helper = osxkeychain
+[credential "https://github.com"]
+    helper =
+    helper = !gh auth git-credential
 [core]
     excludesfile = ~/.gitignore
 	pager = delta --dark --color-only --syntax-theme Nord
