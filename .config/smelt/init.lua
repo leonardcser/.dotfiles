@@ -5,13 +5,7 @@ smelt.settings.vim = true
 smelt.settings.show_prediction = false
 smelt.settings.file_icons = true
 smelt.settings.autoupgrade_channel = "unstable"
--- Enable adaptive timing on builds that support it.
-for key in pairs(smelt.settings) do
-	if key == "speculative_compaction" then
-		smelt.settings.speculative_compaction = true
-		break
-	end
-end
+smelt.settings.compact_ahead = true
 
 -- Start mode and reasoning from these defaults, not the last-used picks.
 smelt.settings.defaults = {
@@ -23,6 +17,11 @@ smelt.settings.remember = {
 	reasoning_effort = false,
 }
 
+-- Hide the startup shortcuts without changing prompt tips.
+if smelt.frontend.is_interactive() then
+	smelt.banner.source("tips", function() return nil end)
+end
+
 -- Set before lua/ modules register <leader> keymaps.
 smelt.keymap.set_leader("<space>")
 
@@ -31,7 +30,28 @@ require("smelt.plugins.which_key")
 require("smelt.plugins.goal")
 if smelt.ipc then require("smelt.plugins.peers") end
 require("smelt.plugins.show_ansi")
+if smelt.frontend.is_interactive() then require("smelt.plugins.image_viewer") end
 require("smelt.plugins.plot")
+if smelt.frontend.is_interactive() and smelt.history.complete then
+	require("smelt.plugins.autocomplete")
+end
+--[[
+if smelt.frontend.is_interactive() and smelt.rpc then
+	require("cursortab").setup({
+		contribute_data = false,
+		matching_prompts = 3,
+		predict_next_prompt = true,
+		provider = {
+			type = "sweep",
+			model = "sweep-next-edit-7B",
+			max_prompt_bytes = 1776,
+			max_tokens = 256,
+			url = "https://llm.home.devleo.ch",
+			api_key_env = "BOX_API_KEY",
+		},
+	})
+end
+]]
 require("smelt.plugins.lsp").setup({
 	start = "background",
 	servers = {
