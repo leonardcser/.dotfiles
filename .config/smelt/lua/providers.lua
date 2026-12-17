@@ -12,7 +12,7 @@ smelt.provider.register("box", {
 	api_key_env = "BOX_API_KEY",
 	models = {
 		{
-			name = "Qwen4-35B-A3B-Uncensored-FP8",
+			name = "Qwen4-35B-A3B-Uncensored-NVFP4",
 			context_window = 262144,
 			input_modalities = { "text", "image" },
 			supports_reasoning = true,
