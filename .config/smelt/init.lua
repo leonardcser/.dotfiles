@@ -32,6 +32,7 @@ if smelt.ipc then require("smelt.plugins.peers") end
 require("smelt.plugins.show_ansi")
 if smelt.frontend.is_interactive() then require("smelt.plugins.image_viewer") end
 require("smelt.plugins.plot")
+require("smelt.plugins.workspace")
 if smelt.frontend.is_interactive() and smelt.history.complete then
 	require("smelt.plugins.autocomplete")
 end
