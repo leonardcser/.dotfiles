@@ -12,6 +12,16 @@ smelt.provider.register("box", {
 	api_key_env = "BOX_API_KEY",
 	models = {
 		{
+			name = "Muse-Glimmer-1.5-30B-Uncensored-NVFP4",
+			context_window = 262144,
+			input_modalities = { "text", "image" },
+			supports_reasoning = true,
+			supported_reasoning_efforts = { "low", "medium", "high", "xhigh" },
+			temperature = 1.0,
+			top_p = 0.95,
+			top_k = 64,
+		},
+		{
 			name = "Qwen4-35B-A3B-Uncensored-NVFP4",
 			context_window = 262144,
 			input_modalities = { "text", "image" },
