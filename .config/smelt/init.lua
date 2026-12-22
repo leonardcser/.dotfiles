@@ -6,6 +6,7 @@ smelt.settings.show_prediction = false
 smelt.settings.file_icons = true
 smelt.settings.autoupgrade_channel = "unstable"
 smelt.settings.compact_ahead = true
+smelt.settings.wheel.max_lines = 5
 
 -- Start mode and reasoning from these defaults, not the last-used picks.
 smelt.settings.defaults = {
@@ -70,6 +71,5 @@ require("git")
 require("keymaps")
 require("permissions")
 require("providers")
-require("shell-transcript")
 require("statusline")
 require("tmux-follow-cwd")
