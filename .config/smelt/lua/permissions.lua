@@ -18,6 +18,8 @@ local always_allow = {
 	-- Claude Code's SendMessage is "full" because it can also reach other
 	-- sessions. Allow it like Agent.
 	SendMessage = true,
+	-- Only analyzes the Svelte code it is given.
+	["mcp__svelte__svelte-autofixer"] = true,
 }
 
 -- Claude Code's own Bash runs outside smelt's sandbox, so smelt counts it as
@@ -30,10 +32,9 @@ local function claude_code_bash_in_write(call)
 	return model ~= nil and model:find("^claude%-code/") ~= nil
 end
 
-local check = smelt.permissions.check
-smelt.permissions.check = function(call)
+smelt.extend("permissions.check", "personal.policy", function(next, call)
 	if always_allow[call.tool] or claude_code_bash_in_write(call) then
 		return "allow"
 	end
-	return check(call)
-end
+	return next(call)
+end)

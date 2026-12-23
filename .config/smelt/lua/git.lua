@@ -24,7 +24,7 @@ local function capture(cwd, args)
 end
 
 local function map(chord, desc, fn)
-	smelt.keymap.set("n", chord, fn, { desc = desc })
+	smelt.keymap.set("n", chord, fn, { description = desc })
 end
 
 local function last_line(text)
@@ -171,7 +171,7 @@ map("<leader>gs", "open git status", function()
 	smelt.cmd.run("diff")
 end)
 map("<leader>gl", "show git log", function()
-	smelt.cmd.run("diff --history")
+	smelt.cmd.run("diff", { "--history" })
 end)
 
 map("<leader>gi", "initialize git repository", background("git init", { "init" }))

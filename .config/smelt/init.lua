@@ -29,12 +29,11 @@ smelt.keymap.set_leader("<space>")
 -- Opt-in plugins
 require("smelt.plugins.which_key")
 require("smelt.plugins.goal")
-if smelt.ipc then require("smelt.plugins.peers") end
+require("smelt.plugins.peers")
 require("smelt.plugins.show_ansi")
-if smelt.frontend.is_interactive() then require("smelt.plugins.image_viewer") end
 require("smelt.plugins.plot")
 require("smelt.plugins.workspace")
-if smelt.frontend.is_interactive() and smelt.history.complete then
+if smelt.frontend.is_interactive() then
 	require("smelt.plugins.autocomplete")
 end
 --[[
@@ -69,6 +68,7 @@ require("smelt.plugins.lsp").setup({
 -- Personal config in lua/
 require("git")
 require("keymaps")
+if smelt.frontend.is_interactive() then require("nightshift") end
 require("permissions")
 require("providers")
 require("statusline")

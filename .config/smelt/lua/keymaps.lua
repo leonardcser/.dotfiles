@@ -1,12 +1,12 @@
 -- General keymaps. Git keymaps live in git.lua.
 
 local function map(chord, desc, fn)
-	smelt.keymap.set("n", chord, fn, { desc = desc })
+	smelt.keymap.set("n", chord, fn, { description = desc })
 end
 
-local function command(name)
+local function command(name, args)
 	return function()
-		smelt.cmd.run(name)
+		smelt.cmd.run(name, args)
 	end
 end
 
@@ -22,10 +22,10 @@ smelt.keymap.set("n", "G", function()
 		return false
 	end
 	smelt.transcript.follow_tail()
-end, { scope = "prompt", desc = "go to last line, then pin transcript to bottom" })
+end, { scope = "prompt", description = "go to last line, then pin transcript to bottom" })
 
 map("<leader>ff", "find all files", command("files"))
-map("<leader>fg", "find git files", command("files --git"))
+map("<leader>fg", "find git files", command("files", { "--git" }))
 map("<leader>fs", "search all file contents", command("search"))
 
 -- Swap smelt for Neovim's file tree at the session cwd. smelt suspends until
