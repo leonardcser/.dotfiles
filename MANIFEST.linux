@@ -19,7 +19,6 @@
 .config/mise|symlink|
 .config/uv/uv.toml|symlink|
 .config/smelt|symlink|
-.config/agent-mux|symlink|
 .config/smelt-mux|symlink|
 #.config/texttap/config.toml|symlink|
 #.config/opencode|symlink|

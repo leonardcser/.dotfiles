@@ -72,4 +72,3 @@ if smelt.frontend.is_interactive() then require("nightshift") end
 require("permissions")
 require("providers")
 require("statusline")
-require("tmux-follow-cwd")
