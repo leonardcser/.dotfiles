@@ -1,0 +1,35 @@
+# The other machines, by the names `ssh` knows them by. A machine leaves itself
+# out, so the same file works everywhere.
+machines = ["dev"]
+
+# The directories the finder offers, besides agents and projects.
+[find]
+roots = ["~/dev", "~/.dotfiles", "~/syncthing/vault"]
+depth = 6
+hidden = true
+
+# Commands to run in the directory of what is selected. The keys with a capital
+# run in the main checkout, for an agent in a linked worktree.
+[actions."<space>gs"]
+cmd = "smelt diff"
+description = "review git changes"
+
+[actions."<space>gS"]
+cmd = 'cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && smelt diff'
+description = "review git changes in main"
+
+[actions."<space>ff"]
+cmd = "smelt files"
+description = "find files"
+
+[actions."<space>fF"]
+cmd = 'cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && smelt files'
+description = "find files in main"
+
+[actions."<space>fs"]
+cmd = "smelt search"
+description = "search file contents"
+
+[actions."<space>fS"]
+cmd = 'cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && smelt search'
+description = "search file contents in main"

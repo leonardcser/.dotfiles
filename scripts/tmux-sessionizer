@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Opens a directory's tmux session, from a shell: the one given, else the one
-# picked with fzf from what agent-mux offers. agent-mux switches to the
-# session, restores it, or makes it, and ranks the directories by visits.
-# Inside tmux, `prefix f` runs the same finder in agent-mux itself.
+# Opens a directory in smelt-mux, from a shell: the one given, else the one
+# picked with fzf from those of all machines. smelt-mux shows what is open
+# there, or starts a terminal.
+# Inside smelt-mux, `prefix f` runs the same finder.
 set -euo pipefail
 
 if [[ $# -eq 1 ]]; then
-    exec agent-mux open "$1"
+    exec smelt-mux open "$1"
 fi
 
-dir=$(agent-mux find --print | fzf --scheme=path --tiebreak=index) || exit 0
-exec agent-mux open "$dir"
+dir=$(smelt-mux places | fzf --scheme=path --tiebreak=index) || exit 0
+exec smelt-mux open "$dir"
