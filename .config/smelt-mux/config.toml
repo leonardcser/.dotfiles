@@ -1,6 +1,6 @@
 # The other machines, by the names `ssh` knows them by. A machine leaves itself
 # out, so the same file works everywhere.
-machines = ["dev", "ai"]
+machines = ["dev", "ai", "bench"]
 
 # The ones whose agents may list and message the agents here while smelt-mux
 # runs.
