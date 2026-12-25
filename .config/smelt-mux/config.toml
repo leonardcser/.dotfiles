@@ -2,6 +2,10 @@
 # out, so the same file works everywhere.
 machines = ["dev"]
 
+# The ones whose agents may list and message the agents here while smelt-mux
+# runs.
+messages_from = ["dev"]
+
 # The directories the finder offers, besides agents and projects.
 [find]
 roots = ["~/dev", "~/.dotfiles", "~/syncthing/vault"]

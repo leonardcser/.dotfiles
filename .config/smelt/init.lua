@@ -29,7 +29,11 @@ smelt.keymap.set_leader("<space>")
 -- Opt-in plugins
 require("smelt.plugins.which_key")
 require("smelt.plugins.goal")
-require("smelt.plugins.peers")
+local on_mac = smelt.os.platform() == "macos"
+require("smelt.plugins.peers").setup({
+	hosts = { on_mac and "dev" or "macair" },
+	name = on_mac and "macair" or "dev",
+})
 require("smelt.plugins.show_ansi")
 require("smelt.plugins.plot")
 require("smelt.plugins.workspace")
