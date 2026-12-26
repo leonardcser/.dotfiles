@@ -72,7 +72,7 @@ require("smelt.plugins.lsp").setup({
 -- Personal config in lua/
 require("git")
 require("keymaps")
-if smelt.frontend.is_interactive() then require("nightshift") end
+if smelt.frontend.shows_ui() then require("nightshift") end
 require("permissions")
 require("providers")
 require("statusline")
