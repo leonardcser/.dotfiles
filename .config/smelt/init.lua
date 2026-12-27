@@ -6,6 +6,7 @@ smelt.settings.show_prediction = false
 smelt.settings.file_icons = true
 smelt.settings.autoupgrade_channel = "unstable"
 smelt.settings.compact_ahead = true
+smelt.settings.control = true
 smelt.settings.wheel.max_lines = 5
 
 -- Start mode and reasoning from these defaults, not the last-used picks.
@@ -29,6 +30,8 @@ smelt.keymap.set_leader("<space>")
 -- Opt-in plugins
 require("smelt.plugins.which_key")
 require("smelt.plugins.goal")
+-- Agents on the Mac and on dev message each other. The Mac lets dev do so while
+-- smelt-mux runs there.
 local on_mac = smelt.os.platform() == "macos"
 require("smelt.plugins.peers").setup({
 	hosts = { on_mac and "dev" or "macair" },
@@ -36,6 +39,7 @@ require("smelt.plugins.peers").setup({
 })
 require("smelt.plugins.show_ansi")
 require("smelt.plugins.plot")
+require("smelt.plugins.progress")
 require("smelt.plugins.workspace")
 if smelt.frontend.is_interactive() then
 	require("smelt.plugins.autocomplete")
