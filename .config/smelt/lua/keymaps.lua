@@ -36,3 +36,7 @@ map("<leader>ef", "open file tree in nvim", function()
 		smelt.notify.error("nvim failed: " .. tostring(err))
 	end
 end)
+
+-- Shift+Tab switches project in the overlays that can.
+smelt.keymap.set("n", "<S-Tab>", "next_project", { scope = "diff" })
+smelt.keymap.set("", "<S-Tab>", "toggle_workspace", { scope = "resume" })
