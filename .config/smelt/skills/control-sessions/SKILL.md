@@ -13,11 +13,10 @@ user that have control on.
 - **Read** (`last`, `get messages`) to see what the session did or said.
 - **Ask** (`ask`) to get an answer from what it knows. It runs no tools, and the
   question and answer stay out of its conversation.
-- **Message** (`send_peer_message`, if available) to tell the agent something or
-  have it do something. The message is queued and joins its conversation. It
-  doesn't stop current work. If you need a reply, say so. It arrives later as a
-  peer message.
-- **Delegate** (`send`) to queue a turn as the user and wait for its result.
+- **Message** (`send_peer_message`) - Joins the current turn or starts one if
+  idle. Replies arrive as peer messages.
+- **Delegate** (`send`) - Queues a new turn after existing work. Add `--wait`
+  to get the result.
 
 ## Rules
 
